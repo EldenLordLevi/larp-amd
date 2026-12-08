@@ -2831,15 +2831,44 @@ fn record_twin_copy(
 }
 
 /// Whether device-removed data is on (`LARP_D3D12_DRED`, in every
-/// build): the runtime keeps each list's commands by kind and how far the
+/// build): enabled by default because a device removal otherwise leaves too
+/// little evidence to identify a GPU fault. Set `LARP_D3D12_DRED=0` to
+/// disable it. The runtime keeps each list's commands by kind and how far the
 /// card came in it, and names what a faulting address lies in. A diagnostics
 /// build notes every command for it ([`HostList::note_op`]); a build
 /// without, the program of each of the title's draws and dispatches
 /// ([`HostList::note_program`]), so the report of either names the programs
 /// the card stood in.
+fn dred_enabled(value: Option<&str>) -> bool {
+    value.map(str::trim).is_none_or(|v| {
+        !["0", "off", "false", "no"]
+            .iter()
+            .any(|disabled| v.eq_ignore_ascii_case(disabled))
+    })
+}
+
 pub(crate) fn dred_on() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("LARP_D3D12_DRED").is_some())
+    *ON.get_or_init(|| dred_enabled(std::env::var("LARP_D3D12_DRED").ok().as_deref()))
+}
+
+#[cfg(test)]
+mod dred_tests {
+    use super::dred_enabled;
+
+    #[test]
+    fn device_removed_data_is_on_by_default() {
+        assert!(dred_enabled(None));
+        assert!(dred_enabled(Some("1")));
+        assert!(dred_enabled(Some("true")));
+    }
+
+    #[test]
+    fn device_removed_data_can_be_disabled_explicitly() {
+        for value in ["0", " off ", "FALSE", "No"] {
+            assert!(!dred_enabled(Some(value)), "{value:?}");
+        }
+    }
 }
 
 /// Indirect mesh dispatches since the last frame line: the largest group
