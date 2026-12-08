@@ -48,6 +48,7 @@ Every setting says what it does under it. Options that do nothing on your card a
 | Symptom | What to do |
 |---|---|
 | Crash while the shaders are built (RX 9000, `amdxc64.dll`) | Fixed in 4.6. Using an older build? Set **Problems → Shader wave width → 32**. |
+| NVIDIA: `0x887A0005` / GPU device lost | The driver shader heap defaults to 512 MiB. Run once from an **Administrator PowerShell**: `larp.exe nv-profile --mb 2048`, then restart the game. |
 | Crash right after the shaders, or later: `exit -2005270523` (the graphics card lost) | Keep **Problems → GPU crash data** on: larp learns from the crash and the next start avoids it. Still happening? Send the logs. |
 | Short stutters while driving | **Problems → Pipeline wait → 8 ms** |
 | Map or pause menu stays blue (8 GB cards) | Fixed in 4.6; else set `stream_budget = default` in `options.ini` |
