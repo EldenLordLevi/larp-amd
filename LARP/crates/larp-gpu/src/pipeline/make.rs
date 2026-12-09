@@ -394,7 +394,7 @@ fn dispatched_list() -> &'static HashSet<String> {
     DISPATCHED.get_or_init(|| if keep_drawn() { super::created::dispatched() } else { HashSet::new() })
 }
 
-/// `LARP_PIPELINE_HOLD` (`all`, the default, or `drawn`): what the title is
+/// `LARP_PIPELINE_HOLD` (`drawn`, the default, or `all`): what the title is
 /// held at its menu for ([`holding_input`]) and its render phases wait for
 /// ([`wait_until_all_made`]).
 ///
@@ -455,7 +455,7 @@ fn hold_drawn() -> bool {
 const DRAWN_HOLD_MIN: usize = 200;
 
 fn parse_hold_drawn(value: Option<&str>) -> bool {
-    value.is_some_and(|v| v.trim().eq_ignore_ascii_case("drawn"))
+    value.map_or(true, |v| v.trim().eq_ignore_ascii_case("drawn"))
 }
 
 /// `LARP_PIPELINE_BACKGROUND_THREADS` (1 to 32, default 2): the workers
@@ -2008,7 +2008,7 @@ mod tests {
 
     #[test]
     fn hold_switch_parses() {
-        assert!(!parse_hold_drawn(None));
+        assert!(parse_hold_drawn(None));
         assert!(!parse_hold_drawn(Some("all")));
         assert!(!parse_hold_drawn(Some("")));
         assert!(!parse_hold_drawn(Some("1")));
