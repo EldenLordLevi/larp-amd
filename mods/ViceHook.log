@@ -1,0 +1,42 @@
+[12:17:26.942] ViceHook 0.3.2
+[12:17:27.135] script registered by module 00007FF839AD0000
+[12:17:27.135] script registered by module 00007FF839AD0000
+[12:17:27.384] game image at 00007FFFE0430000 (larp-image-b99f876b74d4a77f.dll), build 1794606036 (Xbox Series 1.0.2.1)
+[12:17:27.398] natives bound: 6820
+[12:17:27.441] tick on PLAYER_PED_ID at game+0x4504480
+[12:17:27.493] script registered by module 00007FF855060000
+[12:17:27.594] script registered by module 00007FF8325E0000
+[12:17:27.594] script registered by module 00007FF8325E0000
+[12:17:27.594] plugin Kerosene.asi loaded
+[12:17:27.594] ready: ` opens the console, Insert reloads the plugins
+[12:17:33.770] overlay: on window 000000000011082C
+[12:18:41.503] plugin scripts run in game script thread 7 (calls on 57 of 60 frames, 1 threads seen)
+[12:18:41.541] input: SDL 3 loaded by the layer: its gamepads are read too
+[12:18:41.578] [Kerosene] D:\Games\Grand Theft Auto VI\_ All Launchers\MY LARP AMD 4.6\mods\Kerosene\vehicles.txt: 351 models in 16 categories
+[12:18:41.587] [Kerosene] D:\Games\Grand Theft Auto VI\_ All Launchers\MY LARP AMD 4.6\mods\Kerosene\peds.txt: 2319 models in 9 categories
+[12:18:41.589] [Kerosene] bookmarks: 0 loaded
+[12:18:41.600] [Kerosene] locations: 1414 loaded, 5 regions, 12 categories, 0 checked in game
+[12:18:41.609] [Kerosene] firstperson: bound (image 7FFFE0430000)
+[12:18:41.622] [Kerosene] wallet: bound (image 7FFFE0430000)
+[12:18:41.645] [Kerosene] v0.9.2-alpha ready (game 1794606036, ViceHook 000302, larp (CNF)): F5 opens the menu
+[12:18:41.661] [Kerosene] instance: Kerosene.asi at 00007FF8325E0000 is another copy of Kerosene (it waits, so it does nothing)
+[12:18:41.662] [Kerosene] model check calibrated for vehicles
+[12:18:41.666] [Kerosene] instance: another Kerosene (Kerosene.asi) already runs this game; this copy (Kerosene.asi) waits and does nothing
+[12:18:41.798] [Kerosene] model check calibrated for peds
+[12:18:42.598] [Kerosene] weapons: 113 of 289 table entries are weapons in this build
+[12:18:51.496] script ticks: 60.9 per second over 10 s, in game script thread 7
+[12:19:01.552] script ticks: 41.1 per second over 10 s, in game script thread 7
+[12:19:11.579] script ticks: 17.4 per second over 10 s, in game script thread 7
+[12:19:17.054] [Kerosene] camera rotations are radians
+[12:19:21.582] script ticks: 17.3 per second over 10 s, in game script thread 7
+[12:19:31.609] script ticks: 22.8 per second over 10 s, in game script thread 7
+[12:19:41.642] script ticks: 24.2 per second over 10 s, in game script thread 7
+[13:18:29.242] [Kerosene] banner.png loaded
+[13:18:37.307] [Kerosene] Ghost Observer on: frozen, invisible, ignored, freecam
+[13:18:37.310] [Kerosene] freecam: trying camera type 0x019286A9 (handle 95)
+[13:18:37.728] [Kerosene] freecam: camera type 0x019286A9 renders
+[13:18:45.148] [Kerosene] Ghost Observer off
+[13:19:31.079] [Kerosene] Noclip on
+[13:19:38.424] [Kerosene] noclip: moving: wanted -2138.9 -5531.9 5.1, now at -2138.9 -5531.9 6.1 (was -2139.1 -5532.1 6.1)
+[13:19:47.488] [Kerosene] Noclip off
+[13:42:47.846] [Kerosene] Clean recording mode off
