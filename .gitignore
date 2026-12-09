@@ -1,3 +1,6 @@
 /LARP/target
+/cache
+/logs
+/data
 **/*.rs.bk
 
